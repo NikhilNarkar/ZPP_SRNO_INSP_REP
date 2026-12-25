@@ -1,0 +1,10 @@
+@EndUserText.label: 'Serial No. Inspection Report'
+define service ZSD_SRNO_INSP {
+  expose ZCE_SRN_INSP_RPT   as InspectionReport;
+  expose ZCE_SRN_DEFECT_COL as DefectColumns;
+  expose I_PlantStdVH;
+  expose ZI_SRN_MATERIAL_VH;
+  expose ZI_SRN_PARAM_VH;
+  expose ZVH_FG_INSP;
+  expose ZI_SRN_DEFECT_VH;
+}
