@@ -48,7 +48,7 @@ define custom entity ZCE_SRN_INSP_RPT
             Report             : abap.char(10);      // CUTSHELL / ASSEMBLY (filter only)
 
       // ---- serial level (only on SERIAL rows)
-      SrNo               : abap.char(10);
+      SrNo               : abap.char(40);      // full serial number (e.g. 950001-1126)
       TestResultValue    : abap.char(40);
       ResultText         : abap.char(20);
       DefectReason       : abap.char(60);

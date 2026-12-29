@@ -78,6 +78,7 @@ define view entity ZI_SRN_INSP_RAW
       res.InspRsltFreeDefinedTestEquip                          as InspName,
       res.Inspector                                             as InspectorName,   // Name of Inspector per result value
       res.InspectionStartDate                                   as InspStartDate,
+      res.CreationDate                                          as InspCreationDate,     // Inspection Date filter
       res.InspectionStartTime                                   as InspStartTime,
       res.InspectionEndDate                                     as InspEndDate,
       res.InspectionEndTime                                     as InspEndTime,

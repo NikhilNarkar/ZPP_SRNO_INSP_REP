@@ -219,7 +219,7 @@ CLASS ZCL_SRN_INSP_QUERY IMPLEMENTATION.
           r_param    TYPE RANGE OF zi_srn_insp_raw-InspParameter,
           r_sloc     TYPE RANGE OF zi_srn_insp_raw-StorageLocation,
           r_slocver  TYPE RANGE OF zi_srn_insp_raw-StorLocVersion,
-          r_idate    TYPE RANGE OF zi_srn_insp_raw-InspStartDate,
+          r_idate    TYPE RANGE OF zi_srn_insp_raw-InspCreationDate,  " Inspection Date (creation date of the result value)
           r_pgrp     TYPE RANGE OF zi_srn_insp_raw-ProductGroup,
           r_edate    TYPE RANGE OF zi_srn_insp_raw-InspStartDate,     " Entry Date (serial start date)
           r_shift    TYPE RANGE OF zi_srn_insp_raw-Shift,             " Shift A / B / C
@@ -326,7 +326,8 @@ CLASS ZCL_SRN_INSP_QUERY IMPLEMENTATION.
                  InspectionResultItem, InspResultValueInternalID
         INTO TABLE @rt_raw.
     ELSE.
-      " Inspection Date: whole lots that have an inspection in the date range
+      " Inspection Date: whole lots that have a result value CREATED in the date range
+      "                 (I_InspectionResultValue-CreationDate)
       SELECT * FROM zi_srn_insp_raw
         WHERE Plant              IN @r_plant
           AND Material           IN @r_material
@@ -342,7 +343,7 @@ CLASS ZCL_SRN_INSP_QUERY IMPLEMENTATION.
           AND Shift              IN @r_shift
           AND ProductionSupervisor IN @r_sup
           AND InspectionLot      IN ( SELECT InspectionLot FROM zi_srn_insp_raw
-                                        WHERE InspStartDate IN @r_idate )
+                                        WHERE InspCreationDate IN @r_idate )
         ORDER BY Plant, Material, LotDate, InspectionLot,
                  InspPlanOperationInternalID, InspectionCharacteristic,
                  InspectionResultItem, InspResultValueInternalID
